@@ -19,16 +19,16 @@ TestLab jadvallari `tl_` prefiksida: `tl_profiles`, `tl_plans`, `tl_subscription
 1. Supabase loyihangizda `Settings → API` bo‘limidan Project URL va publishable (yoki legacy anon/public) kalitini oling.
 2. `config.js` faylidagi `SUPABASE_URL` va `SUPABASE_PUBLISHABLE_KEY` qiymatlarini o‘z loyihangizniki bilan almashtiring. Bu kalitlar brauzerda ko‘rinishi uchun mo‘ljallangan; ularni hech qachon `service_role`/secret kaliti bilan almashtirmang.
 3. `supabase/migrations/` ichidagi SQL migrationlarni tartib bilan qo‘llang. Ular private `receipts` Storage bucket’ini (5 MiB; JPEG/PNG/PDF), egasining papkasiga cheklangan policy’larni, `tl_tests.max_attempts` maydonini, serverda urinish sanog‘ini, ommaviy javobdan ballni yashirishni va to‘lov summasini baza tomonida tekshirishni qo‘shadi.
-4. Auth’da email tasdiqlashni yoqing. Saytingizning haqiqiy manzilini Site URL va Redirect URLs’ga qo‘shing. `Site URL` va redirectlar loyiha miqyosida bo‘lgani uchun, ushbu Supabase loyihasidan foydalanadigan barcha ilovalarni hisobga oling.
+4. Auth’da email tasdiqlashni yoqing va haqiqiy saytingiz URL’ini tekshiring. TestLab GitHub Pages callback manzili Redirect URLs ro‘yxatiga qo‘shilgan. `Site URL` va email tasdiqlash loyiha miqyosidagi sozlamalar: ushbu Supabase loyihasidan boshqa ilovalar ham foydalansa, ularni o‘zgartirishdan oldin ta’sirini aniqlang. Hozirgi `Site URL` o‘zgartirilmagan.
 5. Edge Function’lar `SUPABASE_URL` va `SUPABASE_SERVICE_ROLE_KEY`’ni server muhitidan oladi. `service_role` kalitni frontend, GitHub, `.env.example` yoki log’larga hech qachon qo‘ymang. Server secret’larni faqat Supabase secret sozlamalarida saqlang.
 
 `.env.example` faqat hujjat uchun namuna; `config.js` uni avtomatik o‘qimaydi. Statik frontend’ga server secret uzatilmaydi.
 
 ## GitHub Pages’ga deployga tayyorlash
 
-Repo GitHub Pages uchun qo‘lda ishga tushiriladigan workflow bilan tayyorlangan. U `main` branch’dan faqat `index.html`, `app.js`, `styles.css` va `config.js` fayllarini deploy artifact’iga joylaydi. Workflow faqat `workflow_dispatch` bilan ishga tushadi; repo’ga commit/push qilishning o‘zi saytni publish qilmaydi. Saytni chiqarish uchun GitHub repo’da **Settings → Pages → Build and deployment → Source: GitHub Actions** ni tanlab, so‘ng **Actions → Deploy to GitHub Pages → Run workflow** ni ataylab bosib, `confirm_publish` qiymatini `yes` qilib yuboring. Odatiy `no` qiymatida deploy job’i bajarilmaydi.
+Repo GitHub Pages uchun qo‘lda ishga tushiriladigan workflow bilan tayyorlangan. GitHub repo sozlamasida Pages manbasi **GitHub Actions** qilib qo‘yilgan. Workflow `main` branch’dan faqat `index.html`, `app.js`, `styles.css` va `config.js` fayllarini deploy artifact’iga joylaydi. U faqat `workflow_dispatch` bilan ishga tushadi; repo’ga commit/push qilish saytni publish qilmaydi. Saytni chiqarish uchun **Actions → Deploy to GitHub Pages → Run workflow** orqali workflow’ni ataylab ishga tushirib, `confirm_publish` qiymatini `yes` qilib yuboring. Odatiy `no` qiymatida deploy job’i bajarilmaydi.
 
-GitHub Pages project-site manzili: `https://mominjonov404-ops.github.io/testlab_ready/`. Deploydan oldin ushbu manzilni Supabase Auth’dagi Site URL va Redirect URLs’ga qo‘shing. Ilova ro‘yxatdan o‘tish va parol tiklashdan keyin shu project-path’ga qaytadi. Ushbu tayyorgarlik o‘zgarishlari Pages’ni yoqmaydi, workflow’ni ishga tushirmaydi va Supabase’dagi loyiha miqyosidagi Auth sozlamalarini o‘zgartirmaydi.
+GitHub Pages project-site manzili: `https://mominjonov404-ops.github.io/testlab_ready/`. Ushbu manzil Supabase Auth Redirect URLs ro‘yxatiga qo‘shilgan; `Site URL` esa mavjud ilovalarga ta’sir qilmasligi uchun hozircha o‘z holida qoldirilgan. Email tasdiqlash ham o‘chiq qolmoqda va loyiha bo‘yicha umumiy ta’siri aniqlanmaguncha yoqilmaydi. Ilova ro‘yxatdan o‘tish va parol tiklashdan keyin project-path’ga qaytadi. Pages manbasi tayyor, ammo workflow ishga tushirilmagan va sayt publish qilinmagan.
 
 ## Admin va rollar
 

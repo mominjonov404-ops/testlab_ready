@@ -32,6 +32,11 @@ async function enterApp(){
   await loadTests();
   await renderPage("dashboard");
 }
+function authReturnUrl(){
+  const url=new URL(".",window.location.href);
+  url.search="";url.hash="";
+  return url.toString();
+}
 async function loadTests(){
   const {data,error}=await db.from("tl_tests").select("*").order("created_at",{ascending:false});
   if(error){toast(error.message);return;}
@@ -50,7 +55,7 @@ $("#auth-toggle").addEventListener("click",()=>showAuthMode($("#auth-form").data
 $("#forgot-password").addEventListener("click",guardAsync(async()=>{
   const email=$("#auth-email").value.trim();
   if(!email){toast("Avval email manzilingizni kiriting.");return;}
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:authReturnUrl()});
   if(error)toast(error.message);else toast("Parolni tiklash havolasi emailingizga yuborildi.");
 }));
 
@@ -63,7 +68,7 @@ $("#auth-form").addEventListener("submit",async e=>{
   try{
     if(signup){
       const full_name=$("#auth-name").value.trim();
-      const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin}});
+      const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:authReturnUrl()}});
       if(error) throw error;
       if(!data.session){toast("Tasdiqlash havolasi emailingizga yuborildi. Emailni tasdiqlang, keyin kiring.");showAuthMode(false);}
       else{state.user=data.user;await enterApp();}

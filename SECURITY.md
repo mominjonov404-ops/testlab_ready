@@ -17,7 +17,7 @@
 2. **Test taymeri mijoz tomonda.** `started_at` public test boshlanishida serverda yaratilmaydi; foydalanuvchi brauzer taymerini to‘xtatishi mumkin. Production’da server-side start-session va submit-time tekshiruvi qo‘shilsin.
 3. **Admin vositalari to‘liq emas.** Foydalanuvchini bloklash, test moderatsiyasi va to‘liq analitika boshqaruvi UI’da yo‘q.
 4. **Supabase Security Advisor natijalari loyiha miqyosida.** Boshqa ilovalar va sxemalarda ko‘plab `SECURITY DEFINER` hamda anonymous-access ogohlantirishlari bor. Ularning barchasi TestLab’ga taalluqli emas va ushbu ishda o‘zgartirilmadi. Advisor’dagi 34 anonymous va 56 authenticated function ogohlantirishlarini sxema yoki loyiha egasi alohida tekshirishi lozim.
-5. **Auth va public ishga tushirish sozlamalari.** Email confirmation, Site URL, Redirect URLs, backup, retention/privacy, rate limiting va bot protection staging’da tekshirilmagan yoki sozlanmagan. Hosting/deploy qilinmadi.
+5. **Auth va public ishga tushirish sozlamalari.** Dashboard tekshiruvida email confirmation o‘chiq, Site URL/Redirect URL TestLab domeni emas, CAPTCHA va leaked-password protection o‘chiq ekani ko‘rildi. Bu sozlamalar butun Supabase loyihasiga ta’sir qiladi; shu sabab boshqa ilovalar bilan ta’siri va yakuniy domen kelishilmaguncha o‘zgartirilmadi. GitHub Pages uchun faqat qo‘lda ishga tushadigan, standart holatda publish qilmaydigan workflow tayyorlandi; Pages hali yoqilmagan va deploy qilinmagan.
 6. **13 ta oqimning integratsion xavfsizlik testi yo‘q.** Xususan, ikki o‘qituvchi bilan IDOR/RLS sinovi, admin bo‘lmagan JWT bilan RPC manfiy testi, chekni begona akkauntdan o‘qish testi va to‘lovdan keyingi obuna tekshiruvi bajarilmagan. Bular `TEST_REPORT.md` da NOT TESTED sifatida ko‘rsatilgan.
 
 ## To‘lov xavfsizligi

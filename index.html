@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <title>TestLab — Aqlli test platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <main id="public-root" class="public-root hidden"></main>
+
+  <section id="auth-screen" class="auth-screen hidden">
+    <div class="auth-brand">
+      <div class="brand-mark">T</div>
+      <div><strong>TestLab</strong><span>Bilimni sinashning yangi usuli</span></div>
+    </div>
+    <div class="auth-card">
+      <div class="eyebrow">O‘QITUVCHILAR PLATFORMASI</div>
+      <h1 id="auth-title">Xush kelibsiz</h1>
+      <p id="auth-subtitle" class="muted">Testlaringizni yarating, tarqating va natijalarni boshqaring.</p>
+      <form id="auth-form">
+        <label id="name-wrap" class="field hidden">Ism va familiya<input id="auth-name" autocomplete="name" placeholder="Masalan, Abdulboriy Mo‘minjonov"></label>
+        <label class="field">Email manzil<input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label class="field">Parol<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Kamida 8 ta belgi"></label>
+        <button id="auth-submit" class="btn primary wide" type="submit">Kirish</button>
+      </form>
+      <button id="auth-toggle" class="text-btn wide" type="button">Hisobingiz yo‘qmi? Ro‘yxatdan o‘ting</button>
+      <button id="forgot-password" class="text-btn wide tiny" type="button">Parolni unutdingizmi?</button>
+      <p class="tiny muted center">Email tasdiqlash talab qilinishi mumkin. Admin huquqi faqat ruxsat berilgan tasdiqlangan emailga beriladi.</p>
+    </div>
+    <p class="auth-foot">© 2026 TestLab · Ta’lim uchun yaratilgan</p>
+  </section>
+
+  <section id="app-screen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark">T</div><div><b>TestLab</b><small>TEACHER STUDIO</small></div></div>
+      <nav id="main-nav" class="main-nav">
+        <button data-page="dashboard" class="nav-item active"><span>▦</span> Boshqaruv</button>
+        <button data-page="tests" class="nav-item"><span>▤</span> Testlarim</button>
+        <button data-page="payments" class="nav-item"><span>◈</span> Tariflar va to‘lov</button>
+        <button data-page="admin" class="nav-item admin-only hidden"><span>⌘</span> Admin panel</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="user-avatar">T</div><div><b id="user-name">O‘qituvchi</b><small id="user-email"></small></div></div>
+        <button id="signout" class="nav-item"><span>↪</span> Chiqish</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="eyebrow">TESTLAB WORKSPACE</span><h2 id="page-title">Boshqaruv</h2></div>
+        <div class="top-actions"><span id="plan-chip" class="plan-chip">FREE TARIF</span><button id="new-test-top" class="btn primary">＋ Yangi test</button></div>
+      </header>
+      <div id="page-content" class="page-content"></div>
+    </div>
+  </section>
+
+  <dialog id="create-dialog" class="modal" aria-labelledby="create-dialog-title">
+    <form id="create-test-form" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">TEST BUILDER</span><h2 id="create-dialog-title">Yangi test yaratish</h2></div><button type="button" class="icon-btn" id="close-create">×</button></div>
+      <div class="form-grid">
+        <label class="field">Test nomi<input id="test-title" required maxlength="120" placeholder="Masalan: English Grammar — Unit 4"></label>
+        <label class="field">Fan<input id="test-subject" placeholder="Ingliz tili"></label>
+        <label class="field">Sinf / daraja<input id="test-grade" placeholder="7-sinf / Elementary"></label>
+        <label class="field">Vaqt (daqiqa)<input id="test-duration" type="number" min="1" max="240" placeholder="20"></label>
+        <label class="field">Har bir ism uchun urinish limiti<input id="test-max-attempts" type="number" min="1" max="20" value="1" required></label>
+      </div>
+      <label class="field">Qisqa izoh<textarea id="test-description" rows="2" placeholder="Test haqida qisqacha..."></textarea></label>
+      <div class="questions-head"><div><h3>Savollar</h3><p class="muted tiny">Har bir savol uchun to‘g‘ri javobni belgilang.</p></div><button type="button" id="add-question" class="btn soft">＋ Savol qo‘shish</button></div>
+      <div id="question-editor"></div>
+      <div class="modal-actions"><button type="button" id="cancel-create" class="btn ghost">Bekor qilish</button><button type="submit" class="btn primary">Testni saqlash</button></div>
+    </form>
+  </dialog>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
